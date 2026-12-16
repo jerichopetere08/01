@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hinundayan DRRM Hazard & Evacuation WebGIS</title>
+
+  <!-- Leaflet CSS CDN -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Semantic Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1>Hinundayan MDRRMO Hazard &amp; Evacuation WebGIS</h1>
+      <p>Interactive Spatial Decision Support System — Municipality of Hinundayan, Southern Leyte</p>
+    </div>
+    <div class="header-badge">46 SPATIAL FEATURES</div>
+  </header>
+
+  <!-- Semantic Main Container (Flexbox Layout) -->
+  <main class="workspace">
+    <!-- Map Container -->
+    <section class="map-wrapper" aria-label="Interactive Hazard Map">
+      <div id="map"></div>
+    </section>
+
+    <!-- Semantic Sidebar (Dataset Scope, Legend, Filters & Reference) -->
+    <aside class="sidebar">
+      <!-- Explicit Dataset Distribution Summary -->
+      <div class="panel-card">
+        <h2>Dataset Scope (46 Features)</h2>
+        <ul class="summary-list">
+          <li><span><strong>Flood-Prone Zones:</strong></span> <span>15 (14 High, 1 Low)</span></li>
+          <li><span><strong>Landslide-Prone Areas:</strong></span> <span>13 (3 High, 10 Mod)</span></li>
+          <li><span><strong>Evacuation Centers:</strong></span> <span>17 (15 Schools, 2 Prop.)</span></li>
+          <li><span><strong>Screening Points:</strong></span> <span>1 (Amaga)</span></li>
+        </ul>
+      </div>
+
+      <div class="panel-card">
+        <h2>Map Legend</h2>
+        <ul class="legend-list">
+          <li><span class="swatch" style="background:#D62828;"></span> High Hazard (Flood / Landslide)</li>
+          <li><span class="swatch" style="background:#F4A261;"></span> Moderate Hazard (Low/Moderate)</li>
+          <li><span class="swatch" style="background:#2A9D62;"></span> Low Hazard</li>
+          <li><span class="swatch" style="background:#1677B8;"></span> Evacuation Facility (School/Potential)</li>
+          <li><span class="swatch" style="background:#7952A3;"></span> Proposed Facility (DPWH Project)</li>
+          <li><span class="swatch" style="background:#929DA5;"></span> Unclassified / Screening Point</li>
+        </ul>
+      </div>
+
+      <div class="panel-card">
+        <h2>Layer Filter</h2>
+        <div class="filter-group">
+          <label><input type="checkbox" class="layer-toggle" value="Evacuation Center" checked /> Evacuation Centers (17)</label>
+          <label><input type="checkbox" class="layer-toggle" value="Flood" checked /> Flood-Prone Zones (15)</label>
+          <label><input type="checkbox" class="layer-toggle" value="Landslide" checked /> Landslide-Prone Areas (13)</label>
+          <label><input type="checkbox" class="layer-toggle" value="Screening" checked /> Screening Points (1)</label>
+        </div>
+      </div>
+
+      <div class="panel-card info-box">
+        <h2>Emergency Reference</h2>
+        <p><strong>Command Post:</strong> Hinundayan Municipal Hall / MDRRMO</p>
+        <p><strong>Coordinates:</strong> 10.3497° N, 125.2508° E</p>
+        <p class="note">Click any marker on the map to inspect barangay hazard levels, facility status, and exact coordinates.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer class="app-footer">
+    <p>Hinundayan DRRM Spatial Dataset (46 Features: Flood, Landslide &amp; Evacuation Centers) &bull; Built with Leaflet.js &amp; GeoJSON</p>
+  </footer>
+
+  <!-- Leaflet JS CDN -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
